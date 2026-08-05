@@ -1,7 +1,11 @@
 services:
   db:
     image: postgres:18-alpine
+<<<<<<< HEAD
     container_name: ioth-db
+=======
+    container_name: pms-db
+>>>>>>> origin/develop
     environment:
       POSTGRES_DB: iot-hospital-management-system
       POSTGRES_USER: postgres
@@ -10,7 +14,11 @@ services:
       - "5432:5432"
     volumes:
       # SỬA LỖI: Trỏ đúng vào thư mục /data của postgres
+<<<<<<< HEAD
       - ioth-db-data:/var/lib/postgresql
+=======
+      - pms-db-data:/var/lib/postgresql/data
+>>>>>>> origin/develop
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d iot-hospital-management-system"]
       interval: 10s
@@ -20,11 +28,19 @@ services:
 
   redis:
     image: redis:7-alpine
+<<<<<<< HEAD
     container_name: ioth-redis
     ports:
       - "6379:6379"
     volumes:
       - ioth-redis-data:/data
+=======
+    container_name: pms-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - pms-redis-data:/data
+>>>>>>> origin/develop
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -40,8 +56,13 @@ services:
       - "8888:8888"  # Port Health API (theo docs HiveMQ)
     volumes:
       # Bổ sung volume cho HiveMQ (tùy chọn nhưng nên có để giữ log/data)
+<<<<<<< HEAD
       - ioth-hivemq-data:/opt/hivemq/data
       - ioth-hivemq-logs:/opt/hivemq/logs
+=======
+      - pms-hivemq-data:/opt/hivemq/data
+      - pms-hivemq-logs:/opt/hivemq/logs
+>>>>>>> origin/develop
     healthcheck:
       # Gọi trực tiếp REST API /health của HiveMQ theo docs chính thức
       test: ["CMD-SHELL", "curl -f http://localhost:8888/health || exit 1"]
@@ -53,6 +74,7 @@ services:
 
 # Khai báo tất cả các named volumes bên dưới
 volumes:
+<<<<<<< HEAD
   ioth-db-data:
     driver: local
   ioth-redis-data:
@@ -60,4 +82,13 @@ volumes:
   ioth-hivemq-data:
     driver: local
   ioth-hivemq-logs:
+=======
+  pms-db-data:
+    driver: local
+  pms-redis-data:
+    driver: local
+  pms-hivemq-data:
+    driver: local
+  pms-hivemq-logs:
+>>>>>>> origin/develop
     driver: local
